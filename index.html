@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>J.P. Bergman & Company — Independent Mortgage Advisers, Melbourne</title>
+<meta name="description" content="Independent mortgage broking for Melbourne families, investors, and businesses. Established 2004."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Montserrat",sans-serif;background:#fff;color:#1a1a1a;overflow-x:hidden}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.4rem 3rem;
+  transition:background .4s,padding .4s,border-color .4s;
+  border-bottom:1px solid transparent;
+}
+nav.scrolled{
+  background:rgba(255,255,255,.97);
+  border-bottom-color:rgba(0,0,0,.08);
+  padding:1rem 3rem;
+}
+nav.scrolled .nav-logo-text{color:#1a1a1a}
+nav.scrolled .nav-logo-sub{color:#888}
+nav.scrolled .nl a{color:#555}
+nav.scrolled .nl a:hover{color:#1a1a1a}
+
+.nav-logo{text-decoration:none;display:flex;flex-direction:column;gap:.1rem}
+.nav-logo-text{
+  font-size:.85rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+  color:#fff;line-height:1;transition:color .4s;
+}
+.nav-logo-sub{
+  font-size:.52rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(255,255,255,.55);transition:color .4s;
+}
+.nl{list-style:none;display:flex;align-items:center;gap:2.2rem}
+.nl a{
+  font-size:.64rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(255,255,255,.8);text-decoration:none;transition:color .2s;
+}
+.nl a:hover{color:#fff}
+.nl a.cta-link{
+  color:rgba(255,255,255,.8);
+  border:1px solid rgba(255,255,255,.4);
+  padding:.38rem .9rem;
+  transition:all .2s;
+}
+.nl a.cta-link:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.8);color:#fff}
+nav.scrolled .nl a.cta-link{color:#1a1a1a;border-color:rgba(0,0,0,.25)}
+nav.scrolled .nl a.cta-link:hover{background:rgba(0,0,0,.05);border-color:#1a1a1a}
+
+.hbg{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hbg span{width:22px;height:1.5px;background:#fff;display:block;transition:all .3s}
+nav.scrolled .hbg span{background:#1a1a1a}
+.hbg.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.hbg.open span:nth-child(2){opacity:0}
+.hbg.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+/* ── HERO ── */
+.hero{
+  position:relative;
+  width:100%;height:65vh;min-height:480px;
+  overflow:hidden;
+}
+.hero-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1545044846-351ba102b6d5?w=1800&q=85&fit=crop') center 40%/cover no-repeat;
+  filter:grayscale(100%) brightness(.85);
+  transform:scale(1.03);
+  animation:zoomout 8s ease forwards;
+}
+@keyframes zoomout{from{transform:scale(1.06)}to{transform:scale(1)}}
+.hero-logo{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  text-align:center;
+  z-index:2;
+  animation:fadein .9s ease .2s both;
+}
+@keyframes fadein{from{opacity:0;transform:translate(-50%,-50%) translateY(12px)}to{opacity:1;transform:translate(-50%,-50%) translateY(0)}}
+.hero-logo-name{
+  font-size:clamp(2rem,5vw,4rem);
+  font-weight:800;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  color:#fff;
+  line-height:1;
+  display:block;
+}
+.hero-logo-sub{
+  font-size:.72rem;
+  font-weight:400;
+  letter-spacing:.35em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.7);
+  margin-top:.5rem;
+  display:block;
+}
+/* golden ratio decorative box — like Boag */
+.hero-logo-box{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:220px;height:180px;
+  border:1px solid rgba(255,255,255,.25);
+  z-index:1;
+  pointer-events:none;
+}
+.hero-logo-box::before{
+  content:"";
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  width:120px;height:120px;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.15);
+}
+
+/* ── TAGLINE SECTION ── */
+.tagline-section{
+  background:#fff;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:320px;
+}
+.tagline-left{
+  border-right:1px solid #e8e8e8;
+}
+.tagline-right{
+  padding:5rem 4.5rem;
+  display:flex;flex-direction:column;justify-content:center;
+  border-left:3px solid #1a1a1a;
+  margin:3rem 0;
+  padding-left:3.5rem;
+}
+.tagline-right h2{
+  font-size:clamp(1.5rem,2.5vw,2.2rem);
+  font-weight:300;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  line-height:1.25;
+  color:#1a1a1a;
+  margin-bottom:1.5rem;
+}
+.tagline-right h2 strong{
+  font-weight:700;
+  display:block;
+}
+.tagline-right p{
+  font-size:.85rem;
+  font-weight:300;
+  color:#555;
+  line-height:1.9;
+  max-width:420px;
+}
+
+/* ── DARK ABOUT SECTION ── */
+.about-section{
+  background:#2b2b2b;
+  padding:6rem 3rem;
+}
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:4rem;
+  max-width:1200px;
+  margin:0 auto;
+}
+.about-col p{
+  font-size:.83rem;
+  font-weight:300;
+  color:rgba(255,255,255,.7);
+  line-height:1.95;
+  margin-bottom:1rem;
+}
+.about-col p:first-child{
+  font-size:.95rem;
+  font-weight:400;
+  color:rgba(255,255,255,.9);
+  line-height:1.75;
+}
+
+/* ── FULL PHOTO SECTION ── */
+.photo-section{
+  position:relative;
+  width:100%;
+  height:60vh;
+  min-height:420px;
+  overflow:hidden;
+}
+.photo-section-img{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1560250097-0b93528c311a?w=1800&q=85&fit=crop') center 30%/cover no-repeat;
+  filter:grayscale(100%) brightness(.65);
+}
+.photo-section-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to right, rgba(0,0,0,.5) 0%, rgba(0,0,0,.1) 60%, transparent 100%);
+}
+.photo-section-text{
+  position:absolute;
+  bottom:4rem;left:4rem;
+  color:#fff;
+  max-width:480px;
+  z-index:2;
+}
+.photo-section-text h2{
+  font-size:clamp(1.4rem,3vw,2.6rem);
+  font-weight:300;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  line-height:1.25;
+  margin-bottom:.3rem;
+}
+.photo-section-text h2 strong{
+  font-weight:700;
+  display:block;
+}
+
+/* ── FOOTER ── */
+footer{
+  background:#fff;
+  border-top:1px solid #e8e8e8;
+  padding:3rem;
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:3rem;
+  flex-wrap:wrap;
+}
+.foot-brand{
+  display:flex;align-items:flex-start;gap:1.5rem;
+}
+.foot-logo-mark{
+  display:flex;flex-direction:column;
+}
+.foot-logo-name{
+  font-size:1.5rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#1a1a1a;line-height:1;
+}
+.foot-logo-sub{
+  font-size:.52rem;font-weight:400;letter-spacing:.24em;text-transform:uppercase;color:#888;margin-top:.2rem;
+}
+.foot-address{
+  margin-left:1.5rem;
+  border-left:1px solid #e0e0e0;
+  padding-left:1.5rem;
+}
+.foot-address p{
+  font-size:.78rem;font-weight:300;color:#555;line-height:1.85;
+}
+.foot-address a{color:#1a1a1a;text-decoration:none;font-weight:500;transition:color .2s}
+.foot-address a:hover{color:#555}
+.foot-legal{text-align:right;}
+.foot-legal p{font-size:.75rem;font-weight:300;color:#888;line-height:1.85;}
+.foot-legal a{color:#555;text-decoration:none;border-bottom:1px solid #ccc;transition:color .2s}
+.foot-legal a:hover{color:#1a1a1a}
+.foot-bottom{
+  width:100%;
+  border-top:1px solid #e8e8e8;
+  padding-top:1.5rem;
+  margin-top:1rem;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:1rem;
+}
+.foot-bottom p{
+  font-size:.7rem;font-weight:300;color:#aaa;
+}
+
+/* ── CONTACT CTA ── */
+.contact-cta{
+  background:#1a1a1a;
+  padding:5rem 3rem;
+  text-align:center;
+}
+.contact-cta h2{
+  font-size:clamp(1.3rem,2.5vw,2rem);
+  font-weight:300;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:#fff;
+  margin-bottom:1rem;
+  line-height:1.3;
+}
+.contact-cta h2 strong{font-weight:700}
+.contact-cta p{
+  font-size:.84rem;font-weight:300;color:rgba(255,255,255,.5);
+  margin-bottom:2.5rem;line-height:1.8;max-width:500px;margin-left:auto;margin-right:auto;
+}
+.contact-details{
+  display:flex;align-items:center;justify-content:center;gap:3rem;flex-wrap:wrap;
+  margin-top:1rem;
+}
+.cd-item{display:flex;flex-direction:column;gap:.3rem}
+.cd-label{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.3);font-weight:400}
+.cd-val{font-size:.9rem;font-weight:300;color:rgba(255,255,255,.75)}
+.cd-val a{color:rgba(255,255,255,.75);text-decoration:none;transition:color .2s}
+.cd-val a:hover{color:#fff}
+.btn-white{
+  display:inline-block;
+  background:#fff;color:#1a1a1a;
+  padding:.85rem 2.8rem;
+  font-family:"Montserrat",sans-serif;
+  font-size:.7rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;
+  text-decoration:none;border:none;cursor:pointer;
+  transition:all .25s;
+  margin-top:2.5rem;
+}
+.btn-white:hover{background:#e0e0e0;transform:translateY(-1px)}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  nav{padding:1.2rem 1.5rem}
+  nav.scrolled{padding:.9rem 1.5rem}
+  .nl{display:none;flex-direction:column;
+    position:fixed;top:0;left:0;right:0;bottom:0;
+    background:rgba(255,255,255,.98);
+    justify-content:center;align-items:center;gap:2.5rem;
+    z-index:50;
+  }
+  .nl.open{display:flex}
+  .nl a,.nl a.cta-link{color:#1a1a1a!important;font-size:.9rem;border:none!important;padding:0!important}
+  .hbg{display:flex;z-index:101}
+  .tagline-section{grid-template-columns:1fr}
+  .tagline-left{display:none}
+  .tagline-right{padding:4rem 2rem;margin:0;border-left:3px solid #1a1a1a;margin-left:2rem}
+  .about-grid{grid-template-columns:1fr;gap:2rem;padding:0}
+  .about-section{padding:4rem 1.5rem}
+  .photo-section-text{left:2rem;bottom:2.5rem}
+  footer{padding:2rem 1.5rem;flex-direction:column}
+  .foot-brand{flex-direction:column;gap:1rem}
+  .foot-address{margin-left:0;border-left:none;padding-left:0;border-top:1px solid #e0e0e0;padding-top:1rem}
+  .foot-legal{text-align:left}
+  .foot-bottom{flex-direction:column;align-items:flex-start}
+  .contact-cta{padding:4rem 1.5rem}
+  .contact-details{gap:2rem;flex-direction:column;align-items:flex-start;max-width:280px;margin:1rem auto 0}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <span class="nav-logo-text">J.P. Bergman & Co.</span>
+    <span class="nav-logo-sub">Independent Mortgage Advisers</span>
+  </a>
+  <ul class="nl" id="nl">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="cta-link">Enquire</a></li>
+  </ul>
+  <div class="hbg" id="hbg"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- HERO — full B&W Melbourne street photo, logo centred like Boag -->
+<section class="hero">
+  <div class="hero-img"></div>
+  <div class="hero-logo-box"></div>
+  <div class="hero-logo">
+    <span class="hero-logo-name">J.P. Bergman</span>
+    <span class="hero-logo-sub">& Company</span>
+  </div>
+</section>
+
+<!-- TAGLINE — white bg, left half empty, right half bordered headline -->
+<section class="tagline-section">
+  <div class="tagline-left"></div>
+  <div class="tagline-right">
+    <h2>
+      Independent Mortgage<br>Broking for Melbourne
+      <strong>+ Peace of Mind.</strong>
+    </h2>
+    <p>J.P. Bergman & Company provides independent mortgage broking to Melbourne families, investors, and businesses. We combine meticulous lender assessment with a trusted advisory process to secure the most appropriate outcome — whilst managing complexity on your behalf.</p>
+  </div>
+</section>
+
+<!-- DARK ABOUT — 3 column text on charcoal, like Boag -->
+<section class="about-section" id="about">
+  <div class="about-grid">
+    <div class="about-col">
+      <p>J.P. Bergman & Company was founded by bringing together deep experience across residential lending, investment finance, and commercial broking to form a boutique independent mortgage advisory practice.</p>
+    </div>
+    <div class="about-col">
+      <p>Our background in independent advisory has had a fundamental influence on our approach — and the service we provide to our clients.</p>
+      <p>The practice is 100% independently owned. It is focused on one outcome: the most appropriate lending solution for each individual client.</p>
+      <p>J.P. Bergman & Company provides mortgage advisory services to individuals, families, investors, and businesses across Melbourne.</p>
+    </div>
+    <div class="about-col">
+      <p>The practice is privately owned and operated. Our service is personal, attentive, and transparent. To be an effective partner in mortgage management we develop a complete understanding of your circumstances — financial position, objectives, and constraints.</p>
+      <p>With this understanding we secure lending structured to your individual needs, from a panel of over forty lenders — at no cost to the borrower.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FULL-WIDTH B&W PHOTO with text bottom-left like Boag -->
+<section class="photo-section" id="services">
+  <div class="photo-section-img"></div>
+  <div class="photo-section-overlay"></div>
+  <div class="photo-section-text">
+    <h2>
+      Independent Advice With
+      <strong>A Trusted Process.</strong>
+    </h2>
+  </div>
+</section>
+
+<!-- CONTACT CTA -->
+<section class="contact-cta" id="contact">
+  <h2>
+    Begin a Confidential<br>
+    <strong>Conversation.</strong>
+  </h2>
+  <p>All enquiries are handled personally. No credit checks at this stage. Responded to within one business day.</p>
+  <div class="contact-details">
+    <div class="cd-item">
+      <span class="cd-label">Phone</span>
+      <span class="cd-val"><a href="tel:+61300000000">+61 3 0000 0000</a></span>
+    </div>
+    <div class="cd-item">
+      <span class="cd-label">Email</span>
+      <span class="cd-val"><a href="mailto:james@jpbergman.com.au">james@jpbergman.com.au</a></span>
+    </div>
+    <div class="cd-item">
+      <span class="cd-label">Location</span>
+      <span class="cd-val">Melbourne, Victoria</span>
+    </div>
+  </div>
+  <a href="mailto:james@jpbergman.com.au" class="btn-white">Make an Enquiry</a>
+</section>
+
+<!-- FOOTER — logo + address left, legal right — exactly like Boag -->
+<footer>
+  <div class="foot-brand">
+    <div class="foot-logo-mark">
+      <span class="foot-logo-name">J.P. Bergman</span>
+      <span class="foot-logo-sub">& Company</span>
+    </div>
+    <div class="foot-address">
+      <p>
+        Level X / XXX Collins Street<br>
+        Melbourne Victoria 3000<br>
+        Phone <a href="tel:+61300000000">03 0000 0000</a><br>
+        <a href="mailto:james@jpbergman.com.au">james@jpbergman.com.au</a>
+      </p>
+    </div>
+  </div>
+  <div class="foot-legal">
+    <p>
+      J.P. Bergman & Company Pty Ltd<br>
+      ABN: XX XXX XXX XXX<br>
+      ACL: XXXXXX<br>
+      MFAA Member · AFCA Member
+    </p>
+  </div>
+  <div class="foot-bottom">
+    <p>J.P. Bergman & Company is a credit representative of [Aggregator] Pty Ltd (ACL: XXXXXX). Credit services subject to lender terms and lending criteria. General information only — not financial advice.</p>
+    <p>© 2026 J.P. Bergman & Company</p>
+  </div>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+const hbg=document.getElementById('hbg');
+const nl=document.getElementById('nl');
+
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>10);
+},{passive:true});
+
+hbg.addEventListener('click',()=>{
+  hbg.classList.toggle('open');
+  nl.classList.toggle('open');
+});
+nl.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  hbg.classList.remove('open');
+  nl.classList.remove('open');
+}));
+
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',function(e){
+  const t=document.querySelector(this.getAttribute('href'));
+  if(!t)return;e.preventDefault();
+  window.scrollTo({top:t.getBoundingClientRect().top+pageYOffset-70,behavior:'smooth'});
+}));
+</script>
+</body>
+</html>
